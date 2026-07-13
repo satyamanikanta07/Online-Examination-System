@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Online Examination System</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="bg-info bg-opacity-25 m-0 p-0">
+
+<!-- Header -->
+<div class="container-fluid bg-primary bg-opacity-25 m-0 p-2">
+  <div class="row align-items-center m-0">
+    <div class="col-auto p-0 ps-2">
+      <img src="logo.jpeg" width="45" height="45" alt="gmrlogo">
+    </div>
+    <div class="col text-center p-0">
+      <h1 class="text-success m-0">Welcome to Online Examination System</h1>
+    </div>
+    <div class="col-auto p-0 ps-2">
+      <img src="gmrlogo.png" width="45" height="45" alt="gmrlogo">
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success m-0 p-1">
+  <div class="container-fluid p-0">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav w-100 justify-content-evenly text-center">
+        <li class="nav-item">
+         <b><a class="nav-link" href="home.html" target="contentFrame">Home</a></b>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Login</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="studentlogin.php" target="contentFrame">Student Login</a></li>
+            <li><a class="dropdown-item" href="admin-login.html" target="contentFrame">Admin Login</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+         <b> <a class="nav-link" href="dbregi.php" target="contentFrame">Register</a></b>
+        </li>
+        <li class="nav-item">
+        <b>  <a class="nav-link" href="result.html" target="contentFrame">Result</a></b>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- IFRAME -->
+<iframe 
+  name="contentFrame"
+  src="home.html"
+  style="width:100%; height:80vh; border:none;">
+</iframe>
+
+<footer class="bg-dark text-white text-center p-1">
+  © 2025 Online Examination System
+</footer>
+
+</body>
+</html>

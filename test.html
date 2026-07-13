@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-color:lightblue;" class="m-0 p-0">
+
+  <div class="container my-4">
+    <div class="card shadow">
+      <div class="card-body" style="background-color:lemonchiffon;">
+        <b><h2 class="card-title text-center mb-4" style="color: brown;">Online JavaScript Quiz</h2></b>
+
+        <form id="quizForm"></form>
+
+        <div class="text-center mt-4">
+          <button type="button" class="btn btn-primary" onclick="submitTest()">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { question: "What will `typeof 5` return?", options: ["number", "string", "object", "undefined"], correct: 0 },
+      { question: "What will `typeof 'hello'` return?", options: ["number", "string", "object", "undefined"], correct: 1 },
+      { question: "What will `typeof true` return?", options: ["boolean", "string", "object", "undefined"], correct: 0 },
+      { question: "What will `typeof undefined` return?", options: ["null", "undefined", "object", "number"], correct: 1 },
+      { question: "What will `typeof null` return?", options: ["null", "undefined", "object", "number"], correct: 2 },
+      { question: "What will `typeof {}` return?", options: ["array", "object", "function", "undefined"], correct: 1 },
+      { question: "What will `typeof []` return?", options: ["array", "object", "function", "undefined"], correct: 1 },
+      { question: "What will `typeof function(){} ` return?", options: ["object", "function", "undefined", "string"], correct: 1 },
+      { question: "What will `typeof NaN` return?", options: ["NaN", "number", "undefined", "object"], correct: 1 },
+      { question: "Which keyword is used to declare a variable?", options: ["var", "int", "string", "float"], correct: 0 },
+      { question: "Which symbol is used for comments in JS?", options: ["//", "<!-- -->", "#", "**"], correct: 0 },
+      { question: "What does `console.log()` do?", options: ["Prints output", "Takes input", "Stops program", "Runs loop"], correct: 0 },
+      { question: "Which is not a JS data type?", options: ["number", "boolean", "float", "string"], correct: 2 },
+      { question: "What is `===` called?", options: ["Assignment", "Strict equality", "Comparison", "Addition"], correct: 1 },
+      { question: "Which one is a loop?", options: ["if", "for", "switch", "break"], correct: 1 },
+      { question: "What will `typeof ''` return?", options: ["string", "object", "undefined", "number"], correct: 0 },
+      { question: "Which is used to define a function?", options: ["function", "def", "func", "method"], correct: 0 },
+      { question: "What does `Array.isArray([])` return?", options: ["true", "false", "undefined", "error"], correct: 0 },
+      { question: "Which is not a comparison operator?", options: ["==", "!=", "===", "++"], correct: 3 },
+      { question: "What will `typeof Symbol()` return?", options: ["symbol", "object", "string", "undefined"], correct: 0 }
+    ];
+
+    // Pick 10 random questions
+    function getRandomQuestions(arr, count) {
+      const shuffled = [...arr].sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, count);
+    }
+
+    const selectedQuestions = getRandomQuestions(questions, 10);
+    const quizForm = document.getElementById("quizForm");
+    selectedQuestions.forEach((q, index) => {
+      const card = document.createElement("div");
+      card.className = "mb-3 p-3 border rounded bg-success bg-opacity-25";
+
+      let html = `<h5 class="mb-2">${index + 1}. ${q.question}</h5>`;
+
+      q.options.forEach((opt, i) => {
+        html += `
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="q${index}" id="q${index}_${i}" value="${i}">
+            <label class="form-check-label" for="q${index}_${i}">
+              ${opt}
+            </label>
+          </div>
+        `;
+      });
+
+      card.innerHTML = html;
+      quizForm.appendChild(card);
+    });
+function submitTest() {
+  let score = 0;
+  let allAnswered = true;
+  let results = [];
+
+  selectedQuestions.forEach((q, index) => {
+    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+
+    if (!selected) {
+      allAnswered = false;
+    } else {
+      const selectedAnswer = parseInt(selected.value);
+      const isCorrect = selectedAnswer === q.correct;
+
+      if (isCorrect) score++;
+
+      results.push({
+        question: q.question,
+        correctAnswer: q.options[q.correct],
+        selectedAnswer: q.options[selectedAnswer],
+        isCorrect: isCorrect
+      });
+    }
+  });
+
+  if (!allAnswered) {
+    alert("Please answer all questions before submitting the test!");
+    return;
+  }
+
+  localStorage.setItem("quizScore", score);
+  localStorage.setItem("quizTotal", selectedQuestions.length);
+  localStorage.setItem("quizResults", JSON.stringify(results));
+  alert("Test submitted successfully!");
+  window.location.href = "result.html";
+}
+
+  </script>
+
+</body>
+</html>
